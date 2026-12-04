@@ -123,9 +123,12 @@ async function main() {
       osArg = 'linux';
     }
 
-    await execCommandWithOutput(`npm run dist:${osArg} --workspace=packages/bruno-electron`);
+    const isZhCNBuild = process.env.BRUNO_ZH_CN === 'true';
+    const distScript = isZhCNBuild ? `dist:${osArg}:zh` : `dist:${osArg}`;
+    await execCommandWithOutput(`npm run ${distScript} --workspace=packages/bruno-electron`);
   } catch (error) {
     console.error('An error occurred:', error);
+    process.exitCode = 1;
   }
 }
 

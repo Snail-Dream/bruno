@@ -48,7 +48,8 @@ export default defineConfig({
   ],
   source: {
     define: {
-      __BRUNO_BENCHMARK__: JSON.stringify(process.env.BRUNO_BENCHMARK === 'true')
+      __BRUNO_BENCHMARK__: JSON.stringify(process.env.BRUNO_BENCHMARK === 'true'),
+      __BRUNO_ZH_CN__: JSON.stringify(process.env.BRUNO_ZH_CN === 'true')
     },
     tsconfigPath: './jsconfig.json', // Specifies the path to the JavaScript/TypeScript configuration file,
     exclude: [

@@ -126,7 +126,8 @@ module.exports = runESMImports().then(() => defineConfig([
         Buffer: false,
         process: false,
         ipcRenderer: false,
-        __BRUNO_BENCHMARK__: false
+        __BRUNO_BENCHMARK__: false,
+        __BRUNO_ZH_CN__: false
       },
       parserOptions: {
         ecmaFeatures: {

@@ -1,11 +1,16 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
+import { startChineseLocalization } from './i18n-zh';
 import App from './pages/index';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import DndTargetErrorGuard from 'components/DndTargetErrorGuard';
 
 const rootElement = document.getElementById('root');
+
+if (typeof __BRUNO_ZH_CN__ !== 'undefined' && __BRUNO_ZH_CN__) {
+  startChineseLocalization();
+}
 
 const Main = () => {
   useEffect(() => {

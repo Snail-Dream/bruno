@@ -84,6 +84,12 @@ const { cookiesStore } = require('./store/cookies');
 const SystemMonitor = require('./app/system-monitor');
 const { getIsRunningInRosetta } = require('./utils/arch');
 const { handleAppProtocolUrl, getAppProtocolUrlFromArgv } = require('./utils/deeplink');
+const { isZhCNBuild } = require('./utils/build-info');
+
+if (isZhCNBuild) {
+  app.setName('Bruno 中文版');
+  app.setPath('userData', path.join(app.getPath('appData'), 'Bruno 中文版'));
+}
 
 const systemMonitor = new SystemMonitor();
 const terminalManager = new TerminalManager();
@@ -171,31 +177,34 @@ if (useSingleInstance && !gotTheLock) {
 } else {
   // This is the primary instance (or single instance is disabled)
 
-  // Try to remove any existing registrations
-  app.removeAsDefaultProtocolClient('bruno');
-  // Register as default handler for `bruno://` protocol URLs
-  app.setAsDefaultProtocolClient('bruno');
+  // Keep the Chinese build independent from the official app's bruno:// handler.
+  if (!isZhCNBuild) {
+    // Try to remove any existing registrations
+    app.removeAsDefaultProtocolClient('bruno');
+    // Register as default handler for `bruno://` protocol URLs
+    app.setAsDefaultProtocolClient('bruno');
 
-  if (isLinux) {
-    try {
-      execSync('xdg-mime default bruno.desktop x-scheme-handler/bruno');
-    } catch (err) {}
-  }
+    if (isLinux) {
+      try {
+        execSync('xdg-mime default bruno.desktop x-scheme-handler/bruno');
+      } catch (err) {}
+    }
 
-  // Handle protocol URLs for MacOS
-  if (isMac) {
-    app.on('open-url', (event, url) => {
-      event.preventDefault();
-      if (url) {
-        if (mainWindow) {
-          focusMainWindow();
-          handleAppProtocolUrl(url);
-        } else {
-          // Store for handling after window is ready
-          appProtocolUrl = url;
+    // Handle protocol URLs for MacOS
+    if (isMac) {
+      app.on('open-url', (event, url) => {
+        event.preventDefault();
+        if (url) {
+          if (mainWindow) {
+            focusMainWindow();
+            handleAppProtocolUrl(url);
+          } else {
+            // Store for handling after window is ready
+            appProtocolUrl = url;
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   // Handle second instance attempts - focus primary window on all platforms
@@ -269,7 +278,7 @@ app.on('ready', async () => {
       preload: path.join(__dirname, 'preload.js'),
       webviewTag: true
     },
-    title: 'Bruno',
+    title: isZhCNBuild ? 'Bruno 中文版' : 'Bruno',
     icon: path.join(__dirname, 'about/256x256.png'),
     titleBarStyle: isMac ? 'hiddenInset' : isWindows ? 'hidden' : undefined,
     frame: isLinux ? false : true,

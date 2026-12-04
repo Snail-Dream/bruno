@@ -1,0 +1,21 @@
+{
+  "COMMON": {
+    "COLLECTIONS": "集合",
+    "DOCUMENTATION": "文档",
+    "REPORT_ISSUES": "反馈问题",
+    "GITHUB": "GitHub",
+    "DISCORD": "Discord",
+    "TWITTER": "Twitter",
+    "LINKEDIN": "LinkedIn"
+  },
+  "SUPPORT": {
+    "HELP": "帮助",
+    "COMMUNITY": "社区",
+    "DOCUMENTATION_DESCRIPTION": "使用指南、参考文档和示例",
+    "REPORT_ISSUES_DESCRIPTION": "提交缺陷或功能建议",
+    "DISCORD_DESCRIPTION": "提问并与开发团队交流",
+    "GITHUB_DESCRIPTION": "源代码、版本发布和讨论",
+    "TWITTER_DESCRIPTION": "版本说明和项目动态",
+    "LINKEDIN_DESCRIPTION": "公司新闻和动态"
+  }
+}

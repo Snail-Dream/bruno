@@ -3,37 +3,40 @@ const os = require('os');
 const { BrowserWindow } = require('electron');
 const { version } = require('../../package.json');
 const aboutBruno = require('./about-bruno');
+const { isZhCNBuild } = require('../utils/build-info');
+
+const text = (english, chinese) => (isZhCNBuild ? chinese : english);
 
 const template = [
   {
-    label: 'Collection',
+    label: text('Collection', '集合'),
     submenu: [
       {
-        label: 'Open Collection',
+        label: text('Open Collection', '打开集合'),
         click() {
           ipcMain.emit('menu:open-collection');
         }
       },
       {
-        label: 'Open Recent',
+        label: text('Open Recent', '最近打开'),
         role: 'recentdocuments',
-        visible: os.platform() == 'darwin',
+        visible: os.platform() === 'darwin',
         submenu: [
           {
-            label: 'Clear Recent',
+            label: text('Clear Recent', '清除最近记录'),
             role: 'clearrecentdocuments'
           }
         ]
       },
       { type: 'separator' },
       {
-        label: 'Quit',
+        label: text('Quit', '退出'),
         click() {
           ipcMain.emit('main:start-quit-flow');
         }
       },
       {
-        label: 'Force Quit',
+        label: text('Force Quit', '强制退出'),
         click() {
           process.exit();
         }
@@ -41,27 +44,27 @@ const template = [
     ]
   },
   {
-    label: 'Edit',
+    label: text('Edit', '编辑'),
     submenu: [
-      { role: 'undo' },
-      { role: 'redo' },
+      { label: text('Undo', '撤销'), role: 'undo' },
+      { label: text('Redo', '重做'), role: 'redo' },
       { type: 'separator' },
-      { role: 'cut' },
-      { role: 'copy' },
-      { role: 'paste' },
-      { role: 'selectAll' },
+      { label: text('Cut', '剪切'), role: 'cut' },
+      { label: text('Copy', '复制'), role: 'copy' },
+      { label: text('Paste', '粘贴'), role: 'paste' },
+      { label: text('Select All', '全选'), role: 'selectAll' },
       { type: 'separator' },
-      { role: 'hide' },
-      { role: 'hideOthers' }
+      { label: text('Hide Bruno', '隐藏 Bruno'), role: 'hide' },
+      { label: text('Hide Others', '隐藏其他应用'), role: 'hideOthers' }
     ]
   },
   {
-    label: 'View',
+    label: text('View', '视图'),
     submenu: [
-      { role: 'toggledevtools' },
+      { label: text('Toggle Developer Tools', '切换开发者工具'), role: 'toggledevtools' },
       { type: 'separator' },
       {
-        label: 'Actual Size',
+        label: text('Actual Size', '实际大小'),
         accelerator: 'CommandOrControl+0',
         registerAccelerator: false,
         click() {
@@ -69,7 +72,7 @@ const template = [
         }
       },
       {
-        label: 'Zoom In',
+        label: text('Zoom In', '放大'),
         accelerator: 'CommandOrControl+Plus',
         registerAccelerator: false,
         click() {
@@ -77,7 +80,7 @@ const template = [
         }
       },
       {
-        label: 'Zoom Out',
+        label: text('Zoom Out', '缩小'),
         accelerator: 'CommandOrControl+-',
         registerAccelerator: false,
         click() {
@@ -85,18 +88,23 @@ const template = [
         }
       },
       { type: 'separator' },
-      { role: 'togglefullscreen' }
+      { label: text('Toggle Full Screen', '切换全屏'), role: 'togglefullscreen' }
     ]
   },
   {
+    label: text('Window', '窗口'),
     role: 'window',
-    submenu: [{ role: 'minimize' }, { role: 'close', accelerator: 'CommandOrControl+Shift+Q' }]
+    submenu: [
+      { label: text('Minimize', '最小化'), role: 'minimize' },
+      { label: text('Close', '关闭'), role: 'close', accelerator: 'CommandOrControl+Shift+Q' }
+    ]
   },
   {
+    label: text('Help', '帮助'),
     role: 'help',
     submenu: [
       {
-        label: 'About Bruno',
+        label: text('About Bruno', '关于 Bruno'),
         click: () => {
           const aboutWindow = new BrowserWindow({
             width: 350,
@@ -109,7 +117,7 @@ const template = [
           aboutWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(aboutBruno({ version }))}`);
         }
       },
-      { label: 'Documentation', click: () => ipcMain.emit('main:open-docs') }
+      { label: text('Documentation', '文档'), click: () => ipcMain.emit('main:open-docs') }
     ]
   }
 ];

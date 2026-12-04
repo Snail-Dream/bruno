@@ -15,6 +15,7 @@
     "dev": "electron .",
     "debug": "electron . --inspect=9229",
     "dist:mac": "electron-builder --mac --config electron-builder-config.js",
+    "dist:mac:zh": "electron-builder --mac --arm64 --dir --config electron-builder-config.zh.js",
     "dist:win": "electron-builder --win --config electron-builder-config.js",
     "dist:linux": "electron-builder --linux AppImage --config electron-builder-config.js",
     "dist:deb": "electron-builder --linux deb --config electron-builder-config.js",
