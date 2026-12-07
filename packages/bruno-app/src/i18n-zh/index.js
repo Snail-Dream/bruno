@@ -20,6 +20,8 @@ const USER_CONTENT_SELECTOR = [
   '.markdown-body',
   '.collection-name',
   '.collection-path',
+  '.collection-list-row-name',
+  '.collection-list-row-path',
   '.collection-remote',
   '.item-name',
   '.folder-name',

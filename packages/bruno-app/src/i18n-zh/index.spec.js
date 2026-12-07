@@ -32,6 +32,26 @@ describe('Simplified Chinese DOM localization', () => {
     expect(document.querySelector('pre')).toHaveTextContent('Save');
   });
 
+  test('translates the open collection dialog without changing collection names or paths', () => {
+    document.body.innerHTML = `
+      <span>My computer</span>
+      <span>Collections found in 2 locations ·</span>
+      <input placeholder="Search 2 collections" />
+      <span class="collection-list-row-name">My computer</span>
+      <span class="collection-list-row-path">~/Documents/bruno</span>
+      <span class="collection-list-row-meta">Closed 3m ago</span>
+    `;
+
+    translateTree(document.body);
+
+    expect(document.querySelectorAll('span')[0]).toHaveTextContent('此电脑');
+    expect(document.querySelectorAll('span')[1]).toHaveTextContent('已在 2 个位置找到集合 ·');
+    expect(document.querySelector('input')).toHaveAttribute('placeholder', '搜索 2 个集合');
+    expect(document.querySelector('.collection-list-row-name')).toHaveTextContent('My computer');
+    expect(document.querySelector('.collection-list-row-path')).toHaveTextContent('~/Documents/bruno');
+    expect(document.querySelector('.collection-list-row-meta')).toHaveTextContent('3 分钟前关闭');
+  });
+
   test('uses context-aware translations for Headers', () => {
     document.body.innerHTML = `
       <div class="request-pane"><span>Headers</span></div>
