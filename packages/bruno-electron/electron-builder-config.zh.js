@@ -3,7 +3,7 @@ const baseConfig = require('./electron-builder-config');
 module.exports = {
   ...baseConfig,
   appId: 'com.usebruno.app.zh',
-  productName: 'Bruno 中文版',
+  productName: '集成工具',
   extraMetadata: {
     ...baseConfig.extraMetadata,
     brunoBuild: {
@@ -22,6 +22,6 @@ module.exports = {
     hardenedRuntime: false,
     notarize: false,
     protocols: [],
-    artifactName: 'Bruno-zh-CN-${version}-${arch}.${ext}'
+    artifactName: '集成工具-${version}-${arch}.${ext}'
   }
 };

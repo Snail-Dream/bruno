@@ -1,15 +1,15 @@
-const { isZhCNBuild } = require('../utils/build-info');
+const { appDisplayName, isZhCNBuild } = require('../utils/build-info');
 
 module.exports = function aboutBruno({ version }) {
   const currentYear = new Date().getFullYear();
-  const description = isZhCNBuild ? '开源 API 客户端' : 'Opensource API Client';
+  const description = isZhCNBuild ? '基于开源 API 客户端 Bruno' : 'Opensource API Client';
   return `
     <!DOCTYPE html>
     <html lang="${isZhCNBuild ? 'zh-CN' : 'en'}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1, user-scalable=yes">
-        <title>${isZhCNBuild ? '关于 Bruno' : 'About Bruno'}</title>
+        <title>${isZhCNBuild ? `关于${appDisplayName}` : 'About Bruno'}</title>
         <style>
             body {
                 font-family: Arial, sans-serif;
@@ -170,7 +170,7 @@ module.exports = function aboutBruno({ version }) {
             />
           </g>
         </svg>
-      <h2 class="title">Bruno ${version}</h2>
+      <h2 class="title">${appDisplayName} ${version}</h2>
       <div class="description">${description}</div>
       <footer class="footer">
           ©${currentYear} Bruno Software Inc

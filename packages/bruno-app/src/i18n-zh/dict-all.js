@@ -616,7 +616,7 @@ const dictAll = {
   'Zoom Out': '缩小',
   'Full Screen': '全屏',
   'Help': '帮助',
-  'About Bruno': '关于 Bruno',
+  'About Bruno': '关于集成工具',
   'Menu': '菜单',
   'Minimize': '最小化',
   '· editor features turned off for performance': '· 为保证性能已关闭编辑器功能',

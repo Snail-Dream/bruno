@@ -7,7 +7,7 @@ const dict = {
   'Mock Server': 'Mock 服务器',
   'Mock Servers': 'Mock 服务器',
   'About': '关于',
-  'About Bruno': '关于 Bruno',
+  'About Bruno': '关于集成工具',
   'Language': '语言',
   'Languages': '语言',
   'Keyboard Shortcuts': '键盘快捷键',

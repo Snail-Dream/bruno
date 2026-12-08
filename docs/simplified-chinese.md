@@ -7,9 +7,9 @@
 - `packages/bruno-app/src/i18n-zh/`：渲染进程的运行时词典。对界面文本、`placeholder`、`title` 和 `aria-label` 做完整字符串匹配翻译。
 - `packages/bruno-app/src/i18n/translation/zh-CN.json`：接入现有 `i18next` 的中文资源。
 - `packages/bruno-electron/src/app/menu-template.js`：Electron 顶部菜单中文化。
-- `packages/bruno-electron/electron-builder-config.zh.js`：构建独立应用 `Bruno 中文版.app`，使用 `com.usebruno.app.zh`，不注册 `bruno://` 协议。
+- `packages/bruno-electron/electron-builder-config.zh.js`：构建独立应用 `集成工具.app`，使用 `com.usebruno.app.zh`，不注册 `bruno://` 协议。
 
-编辑器、响应正文、代码块、表格数据以及用户创建的集合、请求、环境和工作区名称不会被替换。用户数据目录为 `~/Library/Application Support/Bruno 中文版`，不会覆盖官方 Bruno 的设置。
+编辑器、响应正文、代码块、表格数据以及用户创建的集合、请求、环境和工作区名称不会被替换。应用更名后仍沿用 `~/Library/Application Support/Bruno 中文版` 作为内部数据目录，避免已有集合和设置丢失，也不会覆盖官方 Bruno 的设置。
 
 ## 本地开发
 
@@ -30,7 +30,7 @@ npm run build:electron:mac:zh
 产物位于：
 
 ```text
-packages/bruno-electron/out/zh-cn/mac-arm64/Bruno 中文版.app
+packages/bruno-electron/out/zh-cn/mac-arm64/集成工具.app
 ```
 
 构建脚本会在构建完成后执行本地 ad-hoc 签名。该版本没有 Apple Developer ID 签名和公证，只适合本机使用或自建分发。

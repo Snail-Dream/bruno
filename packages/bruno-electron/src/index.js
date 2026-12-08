@@ -84,10 +84,11 @@ const { cookiesStore } = require('./store/cookies');
 const SystemMonitor = require('./app/system-monitor');
 const { getIsRunningInRosetta } = require('./utils/arch');
 const { handleAppProtocolUrl, getAppProtocolUrlFromArgv } = require('./utils/deeplink');
-const { isZhCNBuild } = require('./utils/build-info');
+const { appDisplayName, isZhCNBuild } = require('./utils/build-info');
 
 if (isZhCNBuild) {
-  app.setName('Bruno 中文版');
+  app.setName(appDisplayName);
+  // Keep the existing directory so renaming the app does not orphan user data.
   app.setPath('userData', path.join(app.getPath('appData'), 'Bruno 中文版'));
 }
 
@@ -278,7 +279,7 @@ app.on('ready', async () => {
       preload: path.join(__dirname, 'preload.js'),
       webviewTag: true
     },
-    title: isZhCNBuild ? 'Bruno 中文版' : 'Bruno',
+    title: appDisplayName,
     icon: path.join(__dirname, 'about/256x256.png'),
     titleBarStyle: isMac ? 'hiddenInset' : isWindows ? 'hidden' : undefined,
     frame: isLinux ? false : true,

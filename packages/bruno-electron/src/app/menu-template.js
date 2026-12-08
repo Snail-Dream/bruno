@@ -3,7 +3,7 @@ const os = require('os');
 const { BrowserWindow } = require('electron');
 const { version } = require('../../package.json');
 const aboutBruno = require('./about-bruno');
-const { isZhCNBuild } = require('../utils/build-info');
+const { appDisplayName, isZhCNBuild } = require('../utils/build-info');
 
 const text = (english, chinese) => (isZhCNBuild ? chinese : english);
 
@@ -54,7 +54,7 @@ const template = [
       { label: text('Paste', '粘贴'), role: 'paste' },
       { label: text('Select All', '全选'), role: 'selectAll' },
       { type: 'separator' },
-      { label: text('Hide Bruno', '隐藏 Bruno'), role: 'hide' },
+      { label: text('Hide Bruno', `隐藏${appDisplayName}`), role: 'hide' },
       { label: text('Hide Others', '隐藏其他应用'), role: 'hideOthers' }
     ]
   },
@@ -104,7 +104,7 @@ const template = [
     role: 'help',
     submenu: [
       {
-        label: text('About Bruno', '关于 Bruno'),
+        label: text('About Bruno', `关于${appDisplayName}`),
         click: () => {
           const aboutWindow = new BrowserWindow({
             width: 350,

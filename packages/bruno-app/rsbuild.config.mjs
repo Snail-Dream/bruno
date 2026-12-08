@@ -68,7 +68,7 @@ export default defineConfig({
     }
   },
   html: {
-    title: 'Bruno'
+    title: process.env.BRUNO_ZH_CN === 'true' ? '集成工具' : 'Bruno'
   },
   tools: {
     rspack: {
