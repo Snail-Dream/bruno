@@ -6,6 +6,8 @@ describe('Simplified Chinese translation dictionary', () => {
     expect(translateString('Collections')).toBe('集合');
     expect(translateString('Response')).toBe('响应');
     expect(translateString('About Bruno')).toBe('关于集成工具');
+    expect(translateString('Bruno')).toBe('集成工具');
+    expect(translateString('Welcome to Bruno')).toBe('欢迎使用集成工具');
   });
 
   test('preserves whitespace around a translated label', () => {
